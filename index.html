@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Task Management Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>TaskFlow<span>.</span></h1>
+                <p>Your personal productivity dashboard</p>
+            </div>
+
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <h2>Welcome Back!</h2>
+            <p>Stay organized, stay productive. Let's get things done.</p>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">Total Tasks</span>
+                <h2 id="totalCount">0</h2>
+                <p>All your tasks</p>
+            </div>
+
+            <div class="stat-card pending-card">
+                <span class="stat-label">Pending Tasks</span>
+                <h2 id="pendingCount">0</h2>
+                <p id="pendingPercent">0%</p>
+            </div>
+
+            <div class="stat-card completed-card">
+                <span class="stat-label">Completed Tasks</span>
+                <h2 id="completedCount">0</h2>
+                <p id="completedPercent">0%</p>
+            </div>
+
+            <div class="stat-card new-card">
+                <span class="stat-label">New Tasks Today</span>
+                <h2 id="newCount">0</h2>
+                <p id="newPercent">0%</p>
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+        <section class="analytics-section">
+
+            <div class="section-heading">
+                <h2>Task Analytics</h2>
+                <p>Monitor your productivity and progress.</p>
+            </div>
+
+            <div class="charts-grid">
+
+                <!-- Pie Chart -->
+                <div class="chart-card">
+
+                    <div class="chart-title">
+                        <h3>Task Distribution</h3>
+                        <span>Pie Chart</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="taskPieChart"></canvas>
+                    </div>
+
+                </div>
+
+                <!-- Bar Graph -->
+                <div class="chart-card">
+
+                    <div class="chart-title">
+                        <h3>Task Statistics</h3>
+                        <span>Bar Graph</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="taskBarChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Add Task -->
+        <section class="task-input-section">
+
+            <div class="section-heading">
+                <h2>My Tasks</h2>
+                <p>Add and manage your daily activities.</p>
+            </div>
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your new task..."
+                    autocomplete="off"
+                >
+
+                <button id="addTaskBtn">+ Add Task</button>
+
+            </div>
+
+        </section>
+
+        <!-- Task Lists -->
+        <section class="task-lists">
+
+            <div class="task-section">
+                <h3>Pending Tasks</h3>
+                <ul id="pendingTasks"></ul>
+            </div>
+
+            <div class="task-section">
+                <h3>Completed Tasks</h3>
+                <ul id="completedTasks"></ul>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>TaskFlow © 2026 | Stay focused. Get things done.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
